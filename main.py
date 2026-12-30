@@ -2,10 +2,10 @@ from parser import Parser
 from encoder import encode
 
 source = """
-start:
-loop:   ADD R1 R2 R3
-        RET
-end:
+        LDI R1 3
+loop:   SUBI R1 1
+        BR NE loop    ; repeat until R1 is 0
+end:    JMP end       ; stop here
 """
 
 

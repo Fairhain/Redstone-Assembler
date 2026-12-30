@@ -28,3 +28,10 @@ INSTRUCTIONS = {
     "ST": (0b1110, ["reg", "imm"]),
     "RET": (0b1111, ["gap6", "gap6"])
 }
+
+BRANCHES = {
+    "EQ": 0b0000,
+    "NE": 0b0001,
+    "GE": 0b0010,
+    "LT": 0b0011
+}

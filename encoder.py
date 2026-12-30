@@ -1,4 +1,4 @@
-from isa import INSTRUCTIONS, WIDTHS
+from isa import INSTRUCTIONS, WIDTHS, BRANCHES
 
 def operand_value(type, text, label):
     if type == "reg":
@@ -7,6 +7,10 @@ def operand_value(type, text, label):
         return int(text)
     elif type == "address":
         return int(label[text])
+    elif type == "brnch":
+        return BRANCHES[text]
+    else:
+        raise ValueError(f"Unknown operand type: {type}")
 
 def encode(statement, label):
     line, name, operands = statement
