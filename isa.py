@@ -16,7 +16,7 @@ INSTRUCTIONS = {
     "AND": (0b0010, ["reg", "reg", "reg"]),
     "XOR": (0b0011, ["reg", "reg", "reg"]),
     "OR": (0b0100, ["reg", "reg", "reg"]),
-    "RSH": (0b0101, ["reg", "reg", "reg"]),
+    "RSH": (0b0101, ["reg", "reg", "gap4"]),
     "ADD": (0b0110, ["reg", "reg", "reg"]),
     "SUB": (0b0111, ["reg", "reg", "reg"]),
     "LDI": (0b1000, ["reg", "imm"]),
