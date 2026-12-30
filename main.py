@@ -1,15 +1,25 @@
 from parser import Parser
 from encoder import encode
-
-source = """
-        LDI R1 3
-loop:   SUBI R1 1
-        BR NE loop    ; repeat until R1 is 0
-end:    JMP end       ; stop here
-"""
+import sys
 
 
+file = open(sys.argv[1])
+source = file.read()
+file.close()
 
-p = Parser(source)
-for statement in p.statements:
-    print(encode(statement, p.labels))
+
+try:
+    p = Parser(source)
+except ValueError as e:
+    print(f"Error: {e}")
+    sys.exit(1)
+output = []
+try:
+    for statement in p.statements:
+        output.append(encode(statement, p.labels))
+    print("\n".join(output))
+    sys.exit(0)
+except ValueError as e:
+    i = statement[0]
+    print(f"Error on line {i}: {e}")
+    sys.exit(1)

@@ -1,4 +1,3 @@
-from isa import INSTRUCTIONS
 
 class Parser:
 
@@ -19,7 +18,7 @@ class Parser:
             name = text[0]
             if name.endswith(":"):
                 if self.labels.get(name[:-1]) is not None:
-                    raise ValueError(f"Duplicate label: {name[:-1]}")
+                    raise ValueError(f"Duplicate label: {name[:-1]} on line {line}")
                 self.labels[name[:-1]] = opcount
             
                 if len(text) > 1:
@@ -32,6 +31,8 @@ class Parser:
 
             self.statements.append((line, name, operands))
             opcount += 1
+        if opcount > 64:
+            raise ValueError("Source code must have between 1 and 64 instructions")
 
 
 
