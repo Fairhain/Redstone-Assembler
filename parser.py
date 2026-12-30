@@ -1,3 +1,5 @@
+from isa import INSTRUCTIONS
+
 class Parser:
 
     def __init__(self, source: str):
@@ -25,6 +27,7 @@ class Parser:
                     name = text[0]
                 else: 
                     continue
+
             operands = text[1].split(None) if len(text) > 1 else []
 
             self.statements.append((line, name, operands))
