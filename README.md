@@ -8,6 +8,44 @@ The list is then sent to the encoder, which, with the help of the instruction li
 
 Hopefully, perhaps, possibly, I'll try to figure out a solution to be able to directly port the assembly code straight into Minecraft, but I feel like that'll get weird if I ever decide to change my instruction memory design. (I do have a 256 instruction memory design, but I was like, I don't think I'll want to be programming 256 instructions by manually placing each bit, so that's shelved for now heh.)
 
+## How to use it
+
+Put your program in the `programs` folder, then run it with just the file name:
+
+```bash
+python3 main.py test.asm
+```
+
+So this program:
+
+```asm
+        LDI R2 5
+        LDI R3 2
+loop:   ADD R1 R2 R3
+        INC R1
+        JUMP loop
+```
+
+turns into this:
+
+```text
+00 | 1000001000000101 |         LDI R2 5
+01 | 1000001100000010 |         LDI R3 2
+02 | 0110000100100011 | loop:   ADD R1 R2 R3
+03 | 1010000100000001 |         INC R1
+04 | 1100000000000010 |         JUMP loop
+```
+
+Each row is the memory address (in hex), the 16 bits to place, and the line it came from. If there's a mistake in the program, it tells you which line it's on instead.
+
+## Writing a program
+
+- Put one instruction on each line, with spaces between the operands (no commas).
+- Anything after a `;` is a comment.
+- `loop:` makes a label, which you can use with `JUMP` and `BR`.
+- Uppercase and lowercase both work.
+- Programs can be up to 64 instructions long.
+
 ## Instructions
 
 Here's a list of the instructions I currently have:
@@ -26,7 +64,7 @@ Here's a list of the instructions I currently have:
 | `LDM` | `1001` | `LDM C I` | C <- M[I] |
 | `ADDI` | `1010` | `ADDI A I` | A <- A + I |
 | `SUBI` | `1011` | `SUBI A I` | A <- A - I |
-| `JMP` | `1100` | `JMP label` | Jumps to the label |
+| `JUMP` | `1100` | `JUMP label` | Jumps to the label |
 | `BR` | `1101` | `BR condition label` | Jumps to the label if the condition is true |
 | `ST` | `1110` | `ST A I` | M[I] <- A |
 | `RET` | `1111` | `RET` | Pops the stack and jumps to that address (not HALT) |
@@ -41,3 +79,13 @@ The conditions for `BR` are:
 | `NE` | `0001` | not equal |
 | `GE` | `0010` | greater than or equal |
 | `LT` | `0011` | less than |
+
+## Pseudo-instructions
+
+These are shortcuts that aren't real instructions on the CPU. The assembler swaps them for real ones, so they don't use up any opcodes:
+
+| Name | How to write it | What it turns into | What it does |
+|---|---|---|---|
+| `INC` | `INC A` | `ADDI A 1` | A <- A + 1 |
+| `DEC` | `DEC A` | `SUBI A 1` | A <- A - 1 |
+| `LSH` | `LSH C A` | `ADD C A A` | C <- A << 1 |
