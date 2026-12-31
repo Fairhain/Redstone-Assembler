@@ -18,7 +18,9 @@ output = []
 try:
     for statement in p.statements:
         output.append(encode(statement, p.labels))
-    print("\n".join(output))
+
+    for address, (encoded, line) in enumerate(zip(output, p.lines)):
+        print(f"{address:02X} | {encoded} | {line}")
     sys.exit(0)
 except ValueError as e:
     i = statement[0]
