@@ -23,10 +23,16 @@ INSTRUCTIONS = {
     "LDM": (0b1001, ["reg", "imm"]),
     "ADDI": (0b1010, ["reg", "imm"]),
     "SUBI": (0b1011, ["reg", "imm"]),
-    "JMP": (0b1100, ["gap4", "address"]),
+    "JUMP": (0b1100, ["gap4", "address"]),
     "BR": (0b1101, ["brnch", "address"]),
     "ST": (0b1110, ["reg", "imm"]),
     "RET": (0b1111, ["gap6", "gap6"])
+}
+
+PSEUDO = {
+    "INC": (1, ["ADDI {0} 1"]),
+    "DEC": (1, ["SUBI {0} 1"]),
+    "LSH": (2, ["ADD {0} {1} {1}"]),
 }
 
 BRANCHES = {

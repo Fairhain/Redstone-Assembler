@@ -10,6 +10,7 @@ file.close()
 
 try:
     p = Parser(source)
+
 except ValueError as e:
     print(f"Error: {e}")
     sys.exit(1)

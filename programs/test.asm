@@ -1,3 +1,5 @@
-        LDI R99 5
+        LDI R2 5
+        LDI R3 2
 loop:   ADD R1 R2 R3
-        JMP nowhere
+        INC R1
+        JUMP loop
