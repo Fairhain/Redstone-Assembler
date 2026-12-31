@@ -3,7 +3,7 @@ from encoder import encode
 import sys
 
 
-file = open(sys.argv[1])
+file = open(f'programs/{sys.argv[1]}')
 source = file.read()
 file.close()
 
