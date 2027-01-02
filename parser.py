@@ -43,8 +43,8 @@ class Parser:
                 expanded = [statement.format(*operands) for statement in pseudo[1]]
                 for statement in expanded:
                     self.statements.append((line, statement.split(None, 1)[0], statement.split(None, 1)[1].split(None) if len(statement.split(None, 1)) > 1 else []))
-                self.lines.append(original_text)
-                opcount += 1
+                    self.lines.append(original_text)
+                    opcount += 1
                 continue
 
 
